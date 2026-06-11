@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MIRA.EXE</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#000;
+color:#00ff66;
+font-family:Consolas, monospace;
+overflow:hidden;
+padding:20px;
+}
+
+.scanline{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+background:linear-gradient(
+transparent 50%,
+rgba(0,255,0,0.03) 50%
+);
+background-size:100% 4px;
+animation:scan 8s linear infinite;
+}
+
+@keyframes scan{
+from{transform:translateY(0);}
+to{transform:translateY(100px);}
+}
+
+.glitch{
+font-size:32px;
+font-weight:bold;
+text-align:center;
+margin-top:20px;
+animation:flicker .15s infinite;
+}
+
+@keyframes flicker{
+0%{opacity:1;}
+50%{opacity:.8;}
+100%{opacity:1;}
+}
+
+#terminal{
+margin-top:30px;
+font-size:15px;
+line-height:28px;
+white-space:pre-line;
+}
+
+.progress-box{
+margin-top:25px;
+width:100%;
+height:20px;
+border:1px solid #00ff66;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:#00ff66;
+transition:.5s;
+}
+
+.warning{
+color:red;
+font-weight:bold;
+animation:blink .5s infinite;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+
+#final{
+display:none;
+text-align:center;
+margin-top:50px;
+}
+
+#final h1{
+font-size:40px;
+color:red;
+margin-bottom:15px;
+}
+
+#final p{
+font-size:22px;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scanline"></div>
+
+<div class="glitch">
+MIRA.EXE
+</div>
+
+<div id="terminal"></div>
+
+<div class="progress-box">
+<div class="progress" id="bar"></div>
+</div>
+
+<div id="final">
+<h1>⚠ KRİTİK SONUÇ ⚠</h1>
+
+<p>
+Twitter'dan tanıştığımız Mira tespit edildi.
+</p>
+
+<br>
+
+<p>
+Mesaj Yazıp Silme: %96
+</p>
+
+<p>
+Gece Online Kalma: %98
+</p>
+
+<p>
+Komiklik: %99
+</p>
+
+<p>
+Tatlılık: ÖLÇÜLEMİYOR...
+</p>
+
+<br>
+
+<p style="color:#00ff66">
+😆 Rahat ol Mira, bu tamamen şakaydı.
+</p>
+
+</div>
+
+<script>
+
+const terminal =
+document.getElementById("terminal");
+
+const bar =
+document.getElementById("bar");
+
+const lines = [
+
+"[✓] Twitter hesabı aranıyor...",
+"[✓] Profil aktiviteleri inceleniyor...",
+"[✓] DM geçmişi taranıyor...",
+"[✓] Gece çevrimiçi kayıtları bulundu...",
+"[✓] Tweet alışkanlıkları analiz ediliyor...",
+"[✓] Mira profili doğrulandı...",
+"",
+"UYARI!",
+"Beklenmedik veriler bulundu...",
+"",
+"Analiz devam ediyor..."
+
+];
+
+let i = 0;
+
+function writeLine(){
+
+if(i < lines.length){
+
+if(lines[i] === "UYARI!"){
+
+terminal.innerHTML +=
+'<span class="warning">UYARI!</span>\n';
+
+}else{
+
+terminal.innerHTML +=
+lines[i] + "\n";
+
+}
+
+i++;
+
+setTimeout(writeLine,1000);
+
+}else{
+
+loadBar();
+
+}
+
+}
+
+function loadBar(){
+
+let p = 0;
+
+const interval = setInterval(()=>{
+
+p += 5;
+
+bar.style.width = p + "%";
+
+if(p >= 100){
+
+clearInterval(interval);
+
+setTimeout(()=>{
+
+document.querySelector(".progress-box").style.display="none";
+terminal.style.display="none";
+
+document.getElementById("final").style.display="block";
+
+},1000);
+
+}
+
+},150);
+
+}
+
+writeLine();
+
+</script>
+
+</body>
+</html>
